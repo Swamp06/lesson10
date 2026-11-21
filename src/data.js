@@ -5,7 +5,7 @@ export const phoneCards = [
     brand: "Apple",
     price: 99900,
     currency: "₽",
-    image: "/images/1.png", // Заглушка в черно-оранжевых тонах
+    image: "/images/1.png", 
     specs: {
       screen: "6.1 дюйма",
       memory: "256 ГБ",
@@ -20,7 +20,7 @@ export const phoneCards = [
     brand: "Samsung",
     price: 74900,
     currency: "₽",
-    image: "/images/2.png", // Желтый акцент
+    image: "/images/2.png", 
     specs: {
       screen: "6.2 дюйма",
       memory: "128 ГБ",
