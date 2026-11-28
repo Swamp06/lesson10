@@ -5,6 +5,8 @@ import About from './components/About';
 import ProductPage from './components/ProductPage';
 import { useEffect, useState } from 'react';
 import Cart from './components/Cart';
+import Auth from './components/Auth';
+import Reg from './components/Reg';
 
   function App() {
   const [cart , setCart] = useState([])
@@ -29,8 +31,10 @@ import Cart from './components/Cart';
         <div className='navigation'>
           <Link to='/'>Home</Link>
           <Link to='/about'>About</Link>
-          <Link>Contacts</Link>
+          <Link to="#">Contacts</Link>
           <Link to='/cart'>Cart</Link>
+          <Link to='/reg'>Reg</Link>
+          <Link to='/auth'>Auth</Link>
         </div>
         <div className='btns_header'></div>
       </header>
@@ -41,7 +45,8 @@ import Cart from './components/Cart';
           <Route path='/about' element={<About/>}/>
           <Route path='/product/:id' element={<ProductPage/>}/>
           <Route path='/cart' element={<Cart cart={savePhones}/>}/>
-
+          <Route path='/auth' element={<Auth/>}/>
+          <Route path='/reg' element={<Reg/>}/>
         </Routes>
       </main>
     </div>

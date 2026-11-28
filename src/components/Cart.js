@@ -32,6 +32,7 @@ export default function Cart({cart}) {
                             <div>0</div>
                             <div>+</div>
                         </div>
+                        <span className='close'>❌</span>
                     </div>
                 )   
             })  
