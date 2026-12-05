@@ -4,13 +4,13 @@ export default function ProductCard({elem , addToCart}) {
   return (
     <>
     
-    <Link to={`/product/${elem.id}`}>
+    <Link to={`/product/${elem._id}`}>
       <div className='card'>
         <div className='card_top'>
           <img src={elem.image}/>
         </div>
         <div className='card_bottom'>
-          <h2>{elem.name}</h2>
+          <h2>{elem.title}</h2>
           <p>{elem.price}₽</p>
 
         </div>      
