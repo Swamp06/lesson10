@@ -258,3 +258,291 @@ header .navigation a:hover {
     box-shadow: none;
 }
 
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+/* --- ГЛОБАЛЬНЫЕ СТИЛИ --- */
+body {
+    margin: 0;
+    box-sizing: border-box;
+    background-color: #FAFAFA; /* Светлый фон */
+    color: #000000;
+}
+
+* {
+    font-family: "Poppins", sans-serif;
+    box-sizing: border-box;
+}
+
+h1, h2, h3, p, span, div, input, button {
+    font-weight: 700; /* Жирный текст везде, как ты просил */
+}
+
+/* --- ОБЩИЕ КОНТЕЙНЕРЫ --- */
+.product_list, .auth_box, .card {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+h1 {
+    text-align: center;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    color: #000000;
+    font-size: 32px;
+    letter-spacing: 1px;
+}
+
+/* --- СПИСОК ТОВАРОВ (GRID) --- */
+.product_cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    justify-content: center;
+}
+
+/* --- КАРТОЧКА ТОВАРА (ProductCard) --- */
+/* Предполагаем, что у тебя есть компонент ProductCard */
+.card-item { 
+    background-color: #FFFFFF;
+    border: 3px solid #000000;
+    box-shadow: 8px 8px 0px #FFA500; /* Жесткая оранжевая тень */
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.2s;
+}
+
+.card-item:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 12px 12px 0px #FFA500;
+}
+
+.card-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border: 2px solid #000000;
+    margin-bottom: 15px;
+}
+
+.card-item h3 {
+    margin: 10px 0;
+    font-size: 20px;
+    text-align: center;
+}
+
+.card-item button {
+    margin-top: auto;
+    width: 100%;
+    padding: 12px;
+    background-color: #000000;
+    color: #FFA500;
+    border: none;
+    font-weight: 900;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.card-item button:hover {
+    background-color: #FFA500;
+    color: #000000;
+}
+
+/* --- СТРАНИЦА ТОВАРА (ProductPage) --- */
+.single-product-view {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    background: #fff;
+    border: 3px solid #000;
+    padding: 40px;
+    box-shadow: 10px 10px 0px #FFA500;
+}
+
+.single-product-view img {
+    width: 100%;
+    max-width: 400px;
+    border: 3px solid #000;
+}
+
+.single-product-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.single-product-info h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.single-product-info p {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+/* --- ФОРМА ДОБАВЛЕНИЯ (AddProduct) --- */
+/* Используем класс auth_box из твоего CSS, но применяем его к форме добавления */
+.add-form-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 500px;
+    row-gap: 15px;
+    background-color: #FFFFFF;
+    padding: 40px;
+    border: 3px solid #000000;
+    box-shadow: 8px 8px 0px #FFA500;
+    margin: 50px auto;
+}
+
+.add-form-container label {
+    font-weight: 700;
+    font-size: 14px;
+    color: #000000;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.add-form-container input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #000000;
+    background-color: #FAFAFA;
+    font-family: "Poppins", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    outline: none;
+    margin-bottom: 15px;
+    transition: all 0.2s ease;
+}
+
+.add-form-container input:focus {
+    background-color: #fff;
+    border-color: #FFA500;
+    box-shadow: 4px 4px 0px rgba(255, 165, 0, 0.5);
+}
+
+.add-form-container button {
+    margin-top: 10px;
+    padding: 15px;
+    background-color: #000000;
+    color: #FFA500;
+    border: none;
+    font-family: "Poppins", sans-serif;
+    font-weight: 900;
+    font-size: 18px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: transform 0.1s;
+}
+
+.add-form-container button:hover {
+    background-color: #FFA500;
+    color: #000000;
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0px #000000;
+}
+
+.add-form-container button:active {
+    transform: translate(0, 0);
+    box-shadow: none;
+}
+
+/* --- СЕТКА ТОВАРОВ --- */
+.product_cards {
+    display: grid;
+    /* Адаптивная сетка: карточки будут сами переноситься */
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    padding-bottom: 50px;
+}
+
+/* --- КАРТОЧКА ТОВАРА --- */
+.card-item {
+    background-color: #FFFFFF;
+    border: 3px solid #000000; /* Жирная черная рамка */
+    box-shadow: 8px 8px 0px #FFA500; /* Оранжевая жесткая тень */
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease;
+    height: 100%; /* Чтобы все карточки были одной высоты */
+}
+
+.card-item:hover {
+    transform: translate(-4px, -4px); /* Эффект приподнимания */
+    box-shadow: 12px 12px 0px #FFA500;
+}
+
+.card-image-wrapper {
+    width: 100%;
+    height: 200px;
+    border-bottom: 3px solid #000000;
+    overflow: hidden;
+    background-color: #eee;
+}
+
+.card-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Картинка заполняет блок, не искажаясь */
+}
+
+.card-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    justify-content: space-between;
+}
+
+.card-content h3 {
+    margin: 0 0 10px 0;
+    font-size: 20px;
+    text-transform: uppercase;
+    font-weight: 900;
+    line-height: 1.2;
+}
+
+.card-genre {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.card-year {
+    font-size: 14px;
+    color: #FFA500; /* Оранжевый год */
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+/* Кнопка внутри карточки */
+.card-content button {
+    width: 100%;
+    padding: 12px;
+    background-color: #000000;
+    color: #FFFFFF;
+    border: 2px solid #000000;
+    font-family: "Poppins", sans-serif;
+    font-weight: 900;
+    font-size: 16px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.card-content button:hover {
+    background-color: #FFA500;
+    color: #000000;
+    border-color: #000000;
+}

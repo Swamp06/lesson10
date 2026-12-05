@@ -46,20 +46,43 @@ export default function AddProduct(){
         }
     }
 
-    return(
-        <>
+    // ... внутри return
+return (
+    <div className="add-form-container"> {/* Новый класс */}
         <h1>Добавление товара</h1>
+        
         <div>
+            <label>Заголовок</label>
             <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Заголовок"/>
-            <input type="text" value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Описание"/>
-            <input type="file"  onChange={(e) => setPoster(e.target.files)} placeholder="Загрузите постер"/>
-            <input type="text" value={genre} onChange={(e) => setGenre(e.target.value)} placeholder="Жанр"/>
-            <input type="number" value={year} onChange={(e) => setYear(e.target.value)} placeholder="Год выхода"/>
-            <input type="number" value={userId} onChange={(e) => setUserId(e.target.value)} placeholder="Айди"/>
-            <button onClick={() => handleAddProduct()}>Добавить</button>
         </div>
         
+        <div>
+            <label>Описание</label>
+            <input type="text" value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Описание"/>
+        </div>
 
-        </>
-    )
+        <div>
+            <label>Постер</label>
+            <input type="file" onChange={(e) => setPoster(e.target.files[0])} /> 
+            {/* Замени e.target.files на e.target.files[0], если бэкенд ждет один файл */}
+        </div>
+
+        <div>
+            <label>Жанр</label>
+            <input type="text" value={genre} onChange={(e) => setGenre(e.target.value)} placeholder="Жанр"/>
+        </div>
+
+        <div>
+            <label>Год</label>
+            <input type="number" value={year} onChange={(e) => setYear(e.target.value)} placeholder="Год выхода"/>
+        </div>
+
+        <div>
+            <label>ID Пользователя</label>
+            <input type="number" value={userId} onChange={(e) => setUserId(e.target.value)} placeholder="Айди"/>
+        </div>
+
+        <button onClick={() => handleAddProduct()}>Добавить</button>
+    </div>
+)
 }
