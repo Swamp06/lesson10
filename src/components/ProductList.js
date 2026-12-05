@@ -7,7 +7,7 @@ export default function ProductList({addToCart}) {
   console.log(products);
   
   useEffect(()=>{
-    fetch("http://localhost:5000/api/product/getproducts").then((res)=>{
+    fetch("http://localhost:5000/api/movies/getmovies").then((res)=>{
       if (!res.ok) {
         throw new Error("Ошибка загрузки товаров")
         

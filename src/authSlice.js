@@ -3,9 +3,9 @@ import { createSlice , createAsyncThunk } from '@reduxjs/toolkit'
 
 
 
-export default registerUser = createAsyncThunk("api/user/registration" , async (formData , error)=>{
+export default registerUser = createAsyncThunk("api/user/register" , async (formData , error)=>{
     try {
-    const response = await fetch("http://localhost:5000/api/user/registration" , {
+    const response = await fetch("http://localhost:5000/api/user/register" , {
         method: "POST",
         body: formData
     })

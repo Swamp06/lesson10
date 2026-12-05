@@ -7,7 +7,7 @@ export default function ProductCard({elem , addToCart}) {
     <Link to={`/product/${elem._id}`}>
       <div className='card'>
         <div className='card_top'>
-          <img src={elem.image}/>
+          <img src={`http://localhost:5000/uploads/${elem.poster}`}/>
         </div>
         <div className='card_bottom'>
           <h2>{elem.title}</h2>

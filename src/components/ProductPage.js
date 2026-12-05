@@ -10,7 +10,7 @@ export default function ProductPage() {
     
     
     useEffect(()=>{
-      fetch(`http://localhost:5000/api/product/getproduct/${id}`).then((res)=>{
+      fetch(`http://localhost:5000/api/movies/getmovie/${id}`).then((res)=>{
         if (!res.ok) {
         throw new Error("Ошибка загрузки товаров")
         
